@@ -103,3 +103,9 @@ and is likely to change with any release.
 Release notes will provide upgrade instructions,
 but backward compatibility and deprecation warnings
 will not generally be implemented.
+
+Development
+-----------
+
+Run `uv run ty check` during development. CI uses BasedPyright. To run its
+check locally, use `uv run --group ci basedpyright`.

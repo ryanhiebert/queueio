@@ -60,7 +60,7 @@ jobs:
       - name: Run ruff linting
         run: uv run ruff check
       - name: Run basedpyright
-        run: uv run basedpyright
+        run: uv run --group ci basedpyright
       - name: Run tests
         env:
           QUEUEIO_BROKER: amqp://guest:guest@localhost:${{ job.services.rabbitmq.ports['5672'] }}/
