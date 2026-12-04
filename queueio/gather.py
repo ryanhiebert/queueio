@@ -41,7 +41,7 @@ class Gather[T](Suspension[T]):
                         exceptions.append(exc)
                 if exceptions:
                     gathered.set_exception(
-                        ExceptionGroup("Some gathered futures failed.", exceptions)
+                        BaseExceptionGroup("Some gathered futures failed.", exceptions)
                     )
                 else:
                     gathered.set_result(tuple(results))

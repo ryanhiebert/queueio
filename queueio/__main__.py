@@ -42,8 +42,9 @@ def routine_list():
         name_width = max(len("Name"), max(len(routine.name) for routine in routines))
         function_paths = []
         for routine in routines:
-            module = routine.fn.__module__
-            qualname = routine.fn.__qualname__
+            fn = routine.fn
+            module = getattr(fn, "__module__", type(fn).__module__)
+            qualname = getattr(fn, "__qualname__", type(fn).__qualname__)
             function_paths.append(f"{module}.{qualname}")
         path_width = max(len("Path"), max(len(path) for path in function_paths))
 

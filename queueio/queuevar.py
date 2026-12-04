@@ -5,6 +5,7 @@ from contextvars import Context
 from contextvars import ContextVar
 from contextvars import copy_context
 from typing import Any
+from typing import overload
 
 _registry: dict[ContextVar, QueueVar] = {}
 
@@ -38,7 +39,15 @@ class QueueContext:
     def __getitem__[T](self, var: QueueVar[T]) -> T:
         return self.__data[var.name]
 
-    def get[T, Default](self, var: QueueVar[T], default: Default = None) -> T | Default:
+    @overload
+    def get[T](self, var: QueueVar[T]) -> T | None: ...
+
+    @overload
+    def get[T, Default](self, var: QueueVar[T], default: Default) -> T | Default: ...
+
+    def get[T, Default](
+        self, var: QueueVar[T], default: Default | None = None
+    ) -> T | Default | None:
         return self.__data.get(var.name, default)
 
     def __contains__(self, var: object) -> bool:
