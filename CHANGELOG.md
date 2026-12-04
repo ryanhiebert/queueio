@@ -8,6 +8,21 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com).
 [Unreleased]
 ------------
 
+[0.8.1] - 2026-12-04
+--------------------
+
+### Changed
+
+- Require `noio` 0.3.1 or later for its queue typing fixes.
+- Use `ty` for local development and BasedPyright in CI.
+
+### Fixed
+
+- Let `gather()` complete with an exception group when a child raises a
+  `BaseException` such as `KeyboardInterrupt`.
+- List registered callable objects in `queueio routine list`.
+- Correct the return type of `QueueContext.get()` when the default is omitted.
+
 [0.8.0] - 2026-11-04
 --------------------
 
@@ -143,7 +158,8 @@ Thank you to Nick Anderegg for allowing me to use the queueio name for this proj
 - The queuespec syntax to `queue run` to consume multiple queues with shared capacity.
 - `queueio monitor` command to monitor activity in the queueio system.
 
-[Unreleased]: https://github.com/ryanhiebert/queueio/compare/tag/0.8.0...HEAD
+[Unreleased]: https://github.com/ryanhiebert/queueio/compare/tag/0.8.1...HEAD
+[0.8.1]: https://github.com/ryanhiebert/queueio/compare/tag/0.8.0...tag/0.8.1
 [0.8.0]: https://github.com/ryanhiebert/queueio/compare/tag/0.7.0...tag/0.8.0
 [0.7.0]: https://github.com/ryanhiebert/queueio/compare/tag/0.6.0...tag/0.7.0
 [0.6.0]: https://github.com/ryanhiebert/queueio/compare/tag/0.5.0...tag/0.6.0
